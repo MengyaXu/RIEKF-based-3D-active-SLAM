@@ -1,0 +1,16 @@
+function cfg = buildNoiseCfg(override)
+%BUILDNOISECFG Defaults for loadNoiseCase + optional field overrides (batch/shell).
+if nargin < 1 || isempty(override)
+    override = struct();
+end
+cfg = struct( ...
+    'seedBase', 20261029, ...
+    'preferGeneratedGaussian', true, ...
+    'persistNoiseLibrary', false, ...
+    'saveIfMissing', false, ...
+    'forceRegenerate', false);
+fn = fieldnames(override);
+for k = 1:numel(fn)
+    cfg.(fn{k}) = override.(fn{k});
+end
+end
